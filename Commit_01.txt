@@ -1,0 +1,41 @@
+<?php
+/*
+Plugin Name: Angielski po ludzku CRM
+Description: System CRM do zarządzania uczniami i lekcjami w modelu hybrydowym (Online / Gorzów Wlkp.).
+Version: 0.1.0
+Author: Alan Bajan
+*/
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+function apl_crm_register_menu() {
+    add_menu_page(
+        'Angielski po ludzku CRM',
+        'APL CRM',
+        'manage_options',
+        'apl-crm',
+        'apl_crm_Admin_view',
+        'dashicons-welcome-learn-more',
+        26
+    );
+}
+add_action('admin_menu', 'apl_crm_register_menu');
+
+function apl_crm_Admin_view() {
+    ?>
+    <div class="wrap">
+        <h1>Angielski po ludzku – System CRM (Wersja startowa 0.1.0)</h1>
+        <p>Moduł bazowy wtyczki został poprawnie zainicjowany.</p>
+        <div style="background:#fff; padding:15px; border:1px solid #ccd0d4;">
+            <h3>Planowane moduły w kolejnych krokach:</h3>
+            <ul>
+                <li>Baza kursantów (Tryb: Online / Stacjonarnie Gorzów Wlkp.)</li>
+                <li>Dziennik notatek dydaktycznych i postępów</li>
+                <li>Moduł szybkiego odznaczania płatności</li>
+            </ul>
+        </div>
+    </div>
+    <?php
+}

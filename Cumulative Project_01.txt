@@ -1,0 +1,21 @@
+Nazwa projektu: "Angielski po ludzku" – System zarządzania (CRM) dla prywatnego tutora
+
+
+1.	Identyfikacja problemu: 
+
+Moją regularną aktywnością i rozwijającą się pasją zarobkową jest prowadzenie prywatnych konwersacji z języka angielskiego dla dorosłych pod własną marką "Angielski po ludzku: rozmawiaj śmiało!". Wraz ze wzrostem liczby kursantów napotkałem poważny problem organizacyjno-logistyczny. Zwykły kalendarz cyfrowy i notatnik przestały wystarczać do zarządzania lekcjami. Muszę na bieżąco żonglować grafikiem dla uczniów uczących się w pełni online (z całej Polski) oraz tych, z którymi spotykam się stacjonarnie podczas moich zjazdów do Gorzowa Wielkopolskiego. Ponadto, aby utrzymać wysoki standard nauczania (wykorzystując moją wiedzę z zakresu psychologii w biznesie), muszę pamiętać o indywidualnych potrzebach każdego ucznia – śledzić zrealizowany materiał, problematyczne słownictwo, a także kontrolować kwestie administracyjne, takie jak rozliczenia i płatności za zajęcia. Rozproszenie tych danych po różnych aplikacjach prowadzi do chaosu i straty cennego czasu na przygotowania.
+
+
+2.	Rozwiązanie programistyczne: 
+
+Aby profesjonalizować moją działalność i zautomatyzować powtarzalne procesy, stworzę dedykowaną aplikację typu CRM (Customer Relationship Management) skrojoną pod potrzeby niezależnego korepetytora.
+
+System będzie pozwalał na:
+
+Zarządzanie profilami uczniów: Tworzenie bazy kursantów z podziałem na tryb zajęć (Online / Stacjonarnie Gorzów).
+Śledzenie postępów: Dodawanie krótkich notatek po każdej lekcji (np. "do powtórzenia czasy przeszłe", "problem z wymową słowa X"), co pozwoli mi lepiej personalizować kolejne spotkania.
+Moduł finansowo-organizacyjny: Przypisywanie terminów spotkań oraz proste odznaczanie statusu płatności za odbyte lekcje.
+
+3.	Uzasadnienie długoterminowe:
+ Projekt ten rozwiązuje mój rzeczywisty problem biznesowy. Łączy moje wykształcenie licencjackie z psychologii w biznesie (budowanie relacji z klientem, zarządzanie usługą) z obecnymi studiami inżynierskimi na kierunku informatyka (tworzenie realnego oprogramowania). Krok po kroku będę mógł rozbudowywać aplikację o nowe funkcje, takie jak generowanie podsumowań dla ucznia po zakończonym miesiącu, co bezpośrednio przełoży się na rozwój mojej inicjatywy "Angielski po ludzku".
+

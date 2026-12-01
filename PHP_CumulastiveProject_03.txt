@@ -1,0 +1,184 @@
+<?php
+/*
+Plugin Name: Angielski po ludzku CRM
+Description: System CRM do zarządzania uczniami i lekcjami w modelu hybrydowym (Online / Gorzów Wlkp.).
+Version: 0.1.0
+Author: Alan Bajan
+*/
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+function apl_crm_register_menu() {
+    add_menu_page(
+        'Angielski po ludzku CRM',
+        'APL CRM',
+        'manage_options',
+        'apl-crm',
+        'apl_crm_Admin_view',
+        'dashicons-welcome-learn-more',
+        26
+    );
+}
+add_action('admin_menu', 'apl_crm_register_menu');
+
+function apl_crm_Admin_view() {
+    ?>
+    <div class="wrap">
+        <h1>Angielski po ludzku – System CRM (Wersja startowa 0.1.0)</h1>
+        <p>Moduł bazowy wtyczki został poprawnie zainicjowany.</p>
+        <div style="background:#fff; padding:15px; border:1px solid #ccd0d4;">
+            <h3>Planowane moduły w kolejnych krokach:</h3>
+            <ul>
+                <li>Baza kursantów (Tryb: Online / Stacjonarnie Gorzów Wlkp.)</li>
+                <li>Dziennik notatek dydaktycznych i postępów</li>
+                <li>Moduł szybkiego odznaczania płatności</li>
+            </ul>
+        </div>
+    </div>
+    <?php
+}
+
+
+
+
+
+
+
+
+
+
+//PROJEKT ROZBUDOWANY O BAZĘ DANYCH 
+
+
+
+<?php
+/*
+Plugin Name: Angielski po ludzku CRM
+Description: Dedykowany system CRM do zarządzania uczniami, notatkami i płatnościami w modelu hybrydowym (Online / Gorzów Wlkp.).
+Version: 0.1.0
+Author: Alan Bajan
+*/
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+// Tworzenie tabeli w bazie danych podczas aktywacji wtyczki
+function apl_crm_install() {
+    global $wpdb;
+    $table_name = $wpdb->prefix . 'apl_students';
+    $charset_collate = $wpdb->get_charset_collate();
+
+    $sql = "CREATE TABLE $table_name (
+        id mediumint(9) NOT NULL AUTO_INCREMENT,
+        student_name varchar(100) NOT NULL,
+        lesson_mode varchar(50) NOT NULL,
+        lesson_notes text NOT NULL,
+        next_lesson datetime DEFAULT NULL,
+        is_paid tinyint(1) DEFAULT 0 NOT NULL,
+        created_at datetime DEFAULT CURRENT_TIMESTAMP NOT NULL,
+        PRIMARY KEY  (id)
+    ) $charset_collate;";
+
+    require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
+    dbDelta($sql);
+}
+register_activation_hook(__FILE__, 'apl_crm_install');
+
+function apl_crm_admin_menu() {
+    add_menu_page(
+        'Angielski po ludzku CRM',
+        'APL CRM',
+        'manage_options',
+        'apl-crm',
+        'apl_crm_render_dashboard',
+        'dashicons-welcome-learn-more',
+        26
+    );
+}
+add_action('admin_menu', 'apl_crm_admin_menu');
+
+// Obsługa zapisu nowego ucznia oraz szybkiej zmiany statusu płatności
+function apl_crm_handle_Requests() {
+    global $wpdb;
+    $table_name = $wpdb->prefix . 'apl_students';
+
+    if (isset($_POST['apl_add_student']) && check_admin_referer('apl_crm_action', 'apl_crm_nonce')) {
+        $wpdb->insert($table_name, array(
+            'student_name' => sanitize_text_field($_POST['student_name']),
+            'lesson_mode'  => sanitize_text_field($_POST['lesson_mode']),
+            'lesson_notes' => sanitize_textarea_field($_POST['lesson_notes']),
+            'next_lesson'  => sanitize_text_field($_POST['next_lesson']),
+            'is_paid'      => isset($_POST['is_paid']) ? 1 : 0
+        ));
+    }
+
+    if (isset($_GET['toggle_paid']) && isset($_GET['_wpnonce'])) {
+        $student_id = intval($_GET['toggle_paid']);
+        if (wp_verify_nonce($_GET['_wpnonce'], 'apl_toggle_' . $student_id)) {
+            $current = $wpdb->get_var($wpdb->prepare("SELECT is_paid FROM $table_name WHERE id = %d", $student_id));
+            $wpdb->update($table_name, array('is_paid' => $current ? 0 : 1), array('id' => $student_id));
+        }
+    }
+}
+
+// Renderowanie widoku głównego CRM w kokpicie WordPressa
+function apl_crm_render_dashboard() {
+    global $wpdb;
+    $table_name = $wpdb->prefix . 'apl_students';
+    apl_crm_handle_Requests();
+    $students = $wpdb->get_results("SELECT * FROM $table_name ORDER BY created_at DESC");
+    ?>
+    <div class="wrap">
+        <h1>Angielski po ludzku – Panel Tutora (MVP)</h1>
+        <form method="post" style="background:#fff; padding:15px; border:1px solid #ccd0d4; margin-bottom:20px;">
+            <?php wp_nonce_field('apl_crm_action', 'apl_crm_nonce'); ?>
+            <h3>Dodaj nowego kursanta</h3>
+            <p>
+                <input type="text" name="student_name" placeholder="Imię i nazwisko" required />
+                <select name="lesson_mode">
+                    <option value="Online">Online</option>
+                    <option value="Stacjonarnie (Gorzów Wlkp.)">Stacjonarnie (Gorzów Wlkp.)</option>
+                </select>
+                <input type="datetime-local" name="next_lesson" required />
+                <label><input type="checkbox" name="is_paid" value="1" /> Opłacone</label>
+            </p>
+            <p>
+                <textarea name="lesson_notes" rows="2" style="width:100%;" placeholder="Notatki po lekcji (np. słownictwo, bariery, czasy do powtórki)"></textarea>
+            </p>
+            <button type="submit" name="apl_add_student" class="button button-primary">Zapisz kursanta</button>
+        </form>
+
+        <table class="wp-list-table widefat fixed striped">
+            <thead>
+                <tr>
+                    <th>Kursant</th>
+                    <th>Tryb zajęć</th>
+                    <th>Termin lekcji</th>
+                    <th>Notatki dydaktyczne</th>
+                    <th>Status płatności</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($students as $s) : 
+                    $toggle_url = wp_nonce_url(admin_url('admin.php?page=apl-crm&toggle_paid=' . $s->id), 'apl_toggle_' . $s->id);
+                ?>
+                <tr>
+                    <td><strong><?php echo esc_html($s->student_name); ?></strong></td>
+                    <td><?php echo esc_html($s->lesson_mode); ?></td>
+                    <td><?php echo esc_html($s->next_lesson); ?></td>
+                    <td><?php echo esc_html($s->lesson_notes); ?></td>
+                    <td>
+                        <a href="<?php echo esc_url($toggle_url); ?>" class="button">
+                            <?php echo $s->is_paid ? '✅ Opłacone' : '⏳ Do rozliczenia'; ?>
+                        </a>
+                    </td>
+                </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+    <?php
+}

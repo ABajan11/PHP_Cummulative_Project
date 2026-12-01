@@ -1,0 +1,33 @@
+Analiza Istniejących Rozwiązań (Projekt: "Angielski po ludzku" – CRM)
+
+Na rynku istnieje wiele narzędzi, które teoretycznie mogą wspierać organizację pracy korepetytora. Po przeanalizowaniu najpopularniejszych opcji, zidentyfikowałem ich główne możliwości oraz istotne ograniczenia w kontekście moich specyficznych, codziennych potrzeb.
+
+1. Arkusze kalkulacyjne (Excel / Google Sheets)
+
+    Możliwości: Pełna elastyczność, darmowe, idealne do prostego sumowania finansów i tworzenia list obecności.
+
+    Ograniczenia: Bardzo niewygodne w obsłudze na urządzeniach mobilnych. Brak czytelnego interfejsu do przeglądania długich notatek z poprzednich lekcji. Wymagają ręcznego formatowania, a wprowadzanie szybkich zmian w trakcie trwania zajęć (kiedy uwaga powinna być skupiona na uczniu) jest mało intuicyjne.
+
+2. Uniwersalne notatniki i organizery (Notion, Evernote, Trello)
+
+    Możliwości: Świetne do tworzenia obszernych notatek, wizualnych tablic Kanban i przechowywania cyfrowych materiałów dydaktycznych.
+
+    Ograniczenia: Są to kombajny o zbyt dużej liczbie rozpraszających funkcji. Wymagają żmudnego konfigurowania i utrzymywania własnych szablonów. Nie są zoptymalizowane pod szybkie, powtarzalne akcje (np. szybkie odznaczenie "zapłacone" i wpisanie "powtórzyć czas Past Simple" zajmuje stanowczo zbyt wiele kliknięć).
+
+3. Dedykowane platformy korepetytorskie (np. Preply, Buki, eKorepetycje)
+
+    Możliwości: Zintegrowany system rezerwacji, zautomatyzowane płatności i wbudowany komunikator. Gotowe środowisko "pod klucz" do prowadzenia lekcji online.
+
+    Ograniczenia: Platformy te pobierają wysokie prowizje, zamykają użytkownika w swoim zamkniętym ekosystemie i uniemożliwiają budowanie własnej, niezależnej marki ("Angielski po ludzku"). Dodatkowo są kompletnie niedostosowane do mojego modelu hybrydowego, w którym część zajęć prowadzę stacjonarnie podczas zjazdów do Gorzowa Wielkopolskiego.
+
+Przewaga i uzupełnienie w moim rozwiązaniu (Kierunek MVP i stos technologiczny)
+
+Mój projekt wypełni lukę między zbyt prostym arkuszem a przeładowanym funkcjami kombajnem. Aby osiągnąć ten cel, zdecydowałem się napisać dedykowaną aplikację webową w języku PHP. Wybór tej technologii jest świadomą decyzją – PHP idealnie nadaje się do szybkiego tworzenia systemów opartych na dynamicznym zarządzaniu danymi (operacje CRUD), co pozwoli mi precyzyjnie zautomatyzować mój specyficzny przepływ pracy:
+
+    Szybkość i minimalizm: Dzięki napisaniu interfejsu od zera, aplikacja będzie pozbawiona zbędnych funkcji korporacyjnych CRM-ów. Skupię się tylko na tym, czego realnie potrzebuję w kodzie: liście uczniów, historii spotkań i szybkim dodawaniu notatek edukacyjnych.
+
+    Obsługa modelu hybrydowego: Zintegrowany w bazie danych prosty parametr lokalizacji dla każdej lekcji (Online / Gorzów Wielkopolski), co rozwiąże moje problemy logistyczne podczas podróży z Poznania.
+
+    Szybkie rozliczenia: Wbudowany w panelu ucznia prosty system obsługi formularzy (np. oznaczanie checkboxów), pozwalający jednym kliknięciem zaktualizować w bazie status płatności za dany blok zajęć.
+
+    Pełna niezależność technologiczna: Aplikacja napisana w PHP z relacyjną bazą danych będzie mogła działać lokalnie podczas tworzenia, a docelowo na własnym serwerze (hostingu). Gwarantuje mi to pełną własność kodu, wsparcie dla rozwoju mojej osobistej marki bez oddawania prowizji pośrednikom oraz elastyczność w modyfikowaniu funkcji z tygodnia na tydzień.
